@@ -4,98 +4,79 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Compendium Vol. 1 delivery | Veritas Obscura</title>
-  <link rel="icon" type="image/jpeg" href="./logo.jpg">
+  <link rel="icon" type="image/png" href="./assets/veritas_seal.png">
   <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0d11;
-      --surface: #12151c;
-      --surface-step: #181c25;
-      --paper: #f4f1ea;
-      --paper-ink: #12151c;
-      --text-primary: #f4f1ea;
-      --text-secondary: #a3acba;
-      --text-muted: #768092;
-      --border: rgba(244, 241, 234, 0.08);
-      --border-strong: rgba(244, 241, 234, 0.16);
-      --accent: #e11d48;
-      --ok: #34d399;
-      --warn: #f59e0b;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --bg: #141311;
+      --surface: #1b1916;
+      --surface-raised: #24211d;
+      --paper: #efe9de;
+      --paper-ink: #141311;
+      --text: #efe9de;
+      --text-2: #b0a89b;
+      --text-3: #8a8276;
+      --hairline: rgba(239, 233, 222, 0.08);
+      --hairline-strong: rgba(239, 233, 222, 0.16);
+      --accent: #c82d4f;
+      --ok: #4cc38a;
+      --warn: #d99a2b;
+      --font-display: "Newsreader", Georgia, serif;
+      --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background-color: var(--bg);
-      color: var(--text-primary);
+      color: var(--text);
       font-family: var(--font-sans);
       line-height: 1.5;
       min-height: 100vh;
       padding: 48px 24px;
     }
-    .wrap {
-      max-width: 720px;
-      margin: 0 auto;
-    }
+    .wrap { max-width: 720px; margin: 0 auto; }
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 12px;
       font-size: 16px;
-      font-weight: 600;
-      color: var(--text-primary);
+      font-weight: 500;
+      color: var(--text);
       text-decoration: none;
       margin-bottom: 40px;
     }
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 14px;
-      object-fit: cover;
-    }
+    .brand-mark-svg { width: 28px; height: 20px; display: block; flex-shrink: 0; }
     .card {
       background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 12px;
-      padding: 32px;
+      border: 1px solid var(--hairline);
+      border-left: 2px solid var(--accent);
+      border-radius: 14px;
+      padding: 36px;
     }
     .status-line {
       font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--text-secondary);
+      font-size: 12px;
+      color: var(--text-2);
       margin-bottom: 12px;
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 4px;
-      background-color: var(--warn);
-      flex-shrink: 0;
-    }
+    .dot { width: 8px; height: 8px; border-radius: 4px; background-color: var(--warn); flex-shrink: 0; }
     .dot.ok { background-color: var(--ok); }
     .dot.err { background-color: var(--accent); }
     h1 {
-      font-size: 28px;
-      line-height: 1.25;
-      font-weight: 600;
+      font-family: var(--font-display);
+      font-size: 32px;
+      line-height: 1.15;
+      font-weight: 400;
       margin-bottom: 12px;
     }
-    p {
-      font-size: 15px;
-      line-height: 1.6;
-      color: var(--text-secondary);
-      margin-bottom: 24px;
-    }
-    .dl-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
+    p { font-size: 15px; line-height: 1.6; color: var(--text-2); margin-bottom: 24px; }
+    .dl-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
     .dl-item {
       display: flex;
       flex-wrap: wrap;
@@ -104,77 +85,36 @@
       gap: 16px;
       padding: 16px 20px;
       border-radius: 8px;
-      background-color: var(--surface-step);
-      border: 1px solid var(--border-strong);
+      background-color: var(--surface-raised);
+      border: 1px solid var(--hairline-strong);
     }
-    .dl-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .dl-title {
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--text-primary);
-    }
-    .dl-size {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
+    .dl-meta { display: flex; flex-direction: column; gap: 4px; }
+    .dl-title { font-size: 15px; font-weight: 500; color: var(--text); }
+    .dl-size { font-family: var(--font-mono); font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      height: 40px;
-      padding: 0 20px;
-      border-radius: 8px;
-      background-color: var(--paper);
-      color: var(--paper-ink);
-      font-size: 14px;
-      font-weight: 500;
-      text-decoration: none;
-      transition: background-color 150ms ease;
+      display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 8px;
+      background-color: var(--paper); color: var(--paper-ink); font-size: 14px; font-weight: 500; text-decoration: none;
     }
-    .btn-primary:hover { background-color: #e5e0d5; }
     .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      height: 40px;
-      padding: 0 20px;
-      border-radius: 8px;
-      background-color: var(--surface-step);
-      border: 1px solid var(--border-strong);
-      color: var(--text-primary);
-      font-size: 14px;
-      font-weight: 500;
-      text-decoration: none;
-      transition: background-color 150ms ease, border-color 150ms ease;
-    }
-    .btn-secondary:hover {
-      background-color: #202532;
-      border-color: var(--text-secondary);
+      display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 8px;
+      background-color: var(--surface-raised); border: 1px solid var(--hairline-strong); color: var(--text);
+      font-size: 14px; font-weight: 500; text-decoration: none;
     }
     .note {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-muted);
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      word-break: break-word;
+      font-family: var(--font-mono); font-size: 12px; color: var(--text-3);
+      padding-top: 16px; border-top: 1px solid var(--hairline); word-break: break-word;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <a href="./" class="brand">
-      <img src="./logo.jpg" alt="" class="brand-mark">
+      <svg class="brand-mark-svg" viewBox="0 0 36 24" fill="none" aria-hidden="true">
+        <path d="M2 12C6.8 5.2 12.1 2 18 2s11.2 3.2 16 10c-4.8 6.8-10.1 10-16 10S6.8 18.8 2 12Z" stroke="#efe9de" stroke-width="1.6"/>
+        <circle cx="18" cy="12" r="4.2" fill="#efe9de"/>
+        <rect x="6" y="10.2" width="24" height="3.6" transform="rotate(-7 18 12)" fill="#c82d4f"/>
+      </svg>
       <span>Veritas Obscura</span>
     </a>
     <main class="card">
@@ -182,14 +122,14 @@
         <span class="dot" id="status-dot" aria-hidden="true"></span>
         <span id="status-text">Checking order session</span>
       </div>
-      <h1 id="heading">Veritas Obscura Compendium, Vol. 1</h1>
-      <p id="message">Paid editions are served exclusively through private post-checkout verification and never stored on public folders. Verifying your Stripe checkout session now.</p>
+      <h1>Compendium Vol. 1 delivery</h1>
+      <p id="message">Paid editions are verified directly against Stripe and served from private storage via 1-hour signed download links.</p>
       <div class="dl-list" id="dl-list" hidden></div>
       <div class="actions">
         <a href="./" class="btn-secondary">Return to archive</a>
-        <a href="./#register" class="btn-secondary">Browse 360-file schedule</a>
+        <a href="./#schedule" class="btn-secondary">Browse broadcast schedule</a>
       </div>
-      <div class="note" id="ref-line">Receipt sent by Stripe from Look Time Life LLC</div>
+      <div class="note" id="ref-line">Receipt sent by Stripe</div>
     </main>
   </div>
   <script>
@@ -209,21 +149,11 @@
         return Math.round(b / 1024) + " KB PDF";
       }
 
-      if (sid) {
-        refLine.textContent = "Reference: " + sid + " | Billed by Look Time Life LLC";
-      }
-
+      if (sid) { refLine.textContent = "Reference: " + sid; }
       if (!sid) {
         dot.className = "dot err";
         statusText.textContent = "Checkout reference required";
-        msg.textContent = "No Stripe checkout session was found in this link. Return to this page using the redirect URL from your order confirmation, or purchase Vol. 1 from the archive storefront to receive your private signed download links.";
-        return;
-      }
-
-      if (!API_BASE) {
-        dot.className = "dot";
-        statusText.textContent = "Private delivery endpoint activating";
-        msg.textContent = "Your checkout reference has been recorded below. Paid PDF files are kept offline in private storage (never on public GitHub folders). Automated link issuance finishes activating once the fulfillment endpoint goes live; save your reference number from your Stripe email receipt.";
+        msg.textContent = "No Stripe checkout session was found in this link. Return using the redirect URL from your order confirmation.";
         return;
       }
 
@@ -233,7 +163,7 @@
           if (res.status === 200 && res.body && res.body.ok && Array.isArray(res.body.downloads)) {
             dot.className = "dot ok";
             statusText.textContent = "Order verified";
-            msg.textContent = "Payment confirmed. Your private download links stay active for 60 minutes. Save permanent copies of both editions to your device.";
+            msg.textContent = "Payment confirmed. Your private download links stay active for 60 minutes. Save permanent copies of both PDFs to your device.";
             dlList.innerHTML = "";
             res.body.downloads.forEach(function (item) {
               var row = document.createElement("div");
@@ -248,7 +178,6 @@
               sz.textContent = formatBytes(item.sizeBytes);
               meta.appendChild(t);
               meta.appendChild(sz);
-
               var link = document.createElement("a");
               link.className = "btn-primary";
               link.href = item.url;
@@ -262,7 +191,7 @@
             return;
           }
           dot.className = "dot err";
-          statusText.textContent = res.status === 503 ? "Fulfillment pending setup" : "Order not verified";
+          statusText.textContent = "Order not verified";
           msg.textContent = (res.body && res.body.message)
             ? res.body.message
             : "We could not verify payment for this session reference. Check your Stripe email receipt or retry in a few moments.";
@@ -270,7 +199,7 @@
         .catch(function () {
           dot.className = "dot err";
           statusText.textContent = "Verification unavailable";
-          msg.textContent = "The private verification service could not be reached right now. Wait a moment and refresh this page with your checkout reference intact.";
+          msg.textContent = "The private verification service could not be reached right now. Wait a moment and refresh this page.";
         });
     })();
   </script>

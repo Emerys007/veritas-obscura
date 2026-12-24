@@ -4,28 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Redacted Vault waitlist | Veritas Obscura</title>
-  <link rel="icon" type="image/jpeg" href="./logo.jpg">
+  <link rel="icon" type="image/png" href="./assets/veritas_seal.png">
   <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0d11;
-      --surface: #12151c;
-      --surface-step: #181c25;
-      --paper: #f4f1ea;
-      --paper-ink: #12151c;
-      --text-primary: #f4f1ea;
-      --text-secondary: #a3acba;
-      --text-muted: #768092;
-      --border: rgba(244, 241, 234, 0.08);
-      --border-strong: rgba(244, 241, 234, 0.16);
-      --accent: #e11d48;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --bg: #141311;
+      --surface: #1b1916;
+      --surface-raised: #24211d;
+      --paper: #efe9de;
+      --paper-ink: #141311;
+      --text: #efe9de;
+      --text-2: #b0a89b;
+      --hairline: rgba(239, 233, 222, 0.08);
+      --hairline-strong: rgba(239, 233, 222, 0.16);
+      --accent: #c82d4f;
+      --font-display: "Newsreader", Georgia, serif;
+      --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background-color: var(--bg);
-      color: var(--text-primary);
+      color: var(--text);
       font-family: var(--font-sans);
       line-height: 1.5;
       min-height: 100vh;
@@ -33,72 +36,46 @@
     }
     .wrap { max-width: 720px; margin: 0 auto; }
     .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text-primary);
-      text-decoration: none;
-      margin-bottom: 40px;
+      display: inline-flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 500;
+      color: var(--text); text-decoration: none; margin-bottom: 40px;
     }
-    .brand-mark { width: 28px; height: 28px; border-radius: 14px; object-fit: cover; }
+    .brand-mark-svg { width: 28px; height: 20px; display: block; flex-shrink: 0; }
     .card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 12px;
-      padding: 32px;
+      background-color: var(--surface); border: 1px solid var(--hairline);
+      border-left: 2px solid var(--accent); border-radius: 14px; padding: 36px;
     }
-    .meta {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-bottom: 12px;
-    }
-    h1 { font-size: 28px; line-height: 1.25; font-weight: 600; margin-bottom: 12px; }
-    p { font-size: 15px; line-height: 1.6; color: var(--text-secondary); margin-bottom: 24px; }
+    .meta { font-family: var(--font-mono); font-size: 12px; color: var(--text-2); margin-bottom: 12px; }
+    h1 { font-family: var(--font-display); font-size: 32px; line-height: 1.15; font-weight: 400; margin-bottom: 12px; }
+    p { font-size: 15px; line-height: 1.6; color: var(--text-2); margin-bottom: 24px; }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      height: 40px;
-      padding: 0 20px;
-      border-radius: 8px;
-      background-color: var(--paper);
-      color: var(--paper-ink);
-      font-size: 14px;
-      font-weight: 500;
-      text-decoration: none;
+      display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 8px;
+      background-color: var(--paper); color: var(--paper-ink); font-size: 14px; font-weight: 500; text-decoration: none;
     }
     .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      height: 40px;
-      padding: 0 20px;
-      border-radius: 8px;
-      background-color: var(--surface-step);
-      border: 1px solid var(--border-strong);
-      color: var(--text-primary);
-      font-size: 14px;
-      font-weight: 500;
-      text-decoration: none;
+      display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 8px;
+      background-color: var(--surface-raised); border: 1px solid var(--hairline-strong); color: var(--text);
+      font-size: 14px; font-weight: 500; text-decoration: none;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <a href="./" class="brand">
-      <img src="./logo.jpg" alt="" class="brand-mark">
+      <svg class="brand-mark-svg" viewBox="0 0 36 24" fill="none" aria-hidden="true">
+        <path d="M2 12C6.8 5.2 12.1 2 18 2s11.2 3.2 16 10c-4.8 6.8-10.1 10-16 10S6.8 18.8 2 12Z" stroke="#efe9de" stroke-width="1.6"/>
+        <circle cx="18" cy="12" r="4.2" fill="#efe9de"/>
+        <rect x="6" y="10.2" width="24" height="3.6" transform="rotate(-7 18 12)" fill="#c82d4f"/>
+      </svg>
       <span>Veritas Obscura</span>
     </a>
     <main class="card">
       <div class="meta">Monthly billing paused</div>
       <h1>The Redacted Vault opens with Vol. 2</h1>
-      <p>Paid monthly subscriptions are paused until Compendium Vol. 2 (Files 051 to 100) and the member portal are complete. Join the free waitlist on the main archive page to hear when recurring drops open, or pick up the one-time illustrated Vol. 1 casebook today.</p>
+      <p>Paid monthly subscriptions are paused until Compendium Vol. 2 (Files 051 to 100) and the member portal are complete. Join the free waitlist on the main archive page for launch notice, or pick up the one-time illustrated Vol. 1 casebook today.</p>
       <div class="actions">
-        <a href="./#editions" class="btn-primary">Join the Vault waitlist</a>
-        <a href="./#look-inside" class="btn-secondary">Preview Compendium Vol. 1</a>
+        <a href="./#vault-waitlist" class="btn-primary">Join the waitlist</a>
+        <a href="./#inside" class="btn-secondary">Preview Vol. 1 pages</a>
       </div>
     </main>
   </div>
