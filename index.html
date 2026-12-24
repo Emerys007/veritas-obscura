@@ -200,7 +200,7 @@
       background-image: url("./assets/archive_backdrop.jpg");
       background-size: cover;
       background-position: right top;
-      opacity: 0.34;
+      opacity: 0.48;
       mask-image: radial-gradient(ellipse 82% 84% at 76% 40%, #000 10%, transparent 78%);
       -webkit-mask-image: radial-gradient(ellipse 82% 84% at 76% 40%, #000 10%, transparent 78%);
       pointer-events: none;
@@ -782,6 +782,9 @@
       color: var(--text);
       font-family: var(--font-sans);
       font-size: 14px;
+      line-height: 40px;
+      -webkit-appearance: none;
+      -moz-appearance: none;
       appearance: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23b0a89b' stroke-width='1.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
@@ -1549,7 +1552,9 @@
         Object.keys(set).sort().forEach(function (k) {
           var opt = document.createElement("option");
           opt.value = k;
-          opt.textContent = mode === "shorts" ? k : (k.charAt(0).toUpperCase() + k.slice(1));
+          opt.textContent = mode === "shorts"
+            ? k
+            : (k === "ready" ? "Scheduled" : (k.charAt(0).toUpperCase() + k.slice(1)));
           filterEl.appendChild(opt);
         });
       }
