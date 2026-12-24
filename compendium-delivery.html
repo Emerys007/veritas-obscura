@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Compendium Vol. 1 Delivery | Veritas Obscura</title>
-  <meta name="robots" content="noindex">
+  <title>Compendium Vol. 1 delivery | Veritas Obscura</title>
+  <link rel="icon" type="image/jpeg" href="./logo.jpg">
+  <meta name="robots" content="noindex, nofollow">
   <style>
     :root {
       --bg: #0b0d11;
@@ -14,10 +15,12 @@
       --paper-ink: #12151c;
       --text-primary: #f4f1ea;
       --text-secondary: #a3acba;
-      --text-muted: #6e7787;
+      --text-muted: #768092;
       --border: rgba(244, 241, 234, 0.08);
       --border-strong: rgba(244, 241, 234, 0.16);
       --accent: #e11d48;
+      --ok: #34d399;
+      --warn: #f59e0b;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -45,10 +48,10 @@
       margin-bottom: 40px;
     }
     .brand-mark {
-      width: 12px;
-      height: 16px;
-      background-color: var(--accent);
-      border-radius: 2px;
+      width: 28px;
+      height: 28px;
+      border-radius: 14px;
+      object-fit: cover;
     }
     .card {
       background-color: var(--surface);
@@ -57,12 +60,24 @@
       border-radius: 12px;
       padding: 32px;
     }
-    .meta {
+    .status-line {
       font-family: var(--font-mono);
       font-size: 13px;
       color: var(--text-secondary);
       margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 4px;
+      background-color: var(--warn);
+      flex-shrink: 0;
+    }
+    .dot.ok { background-color: var(--ok); }
+    .dot.err { background-color: var(--accent); }
     h1 {
       font-size: 28px;
       line-height: 1.25;
@@ -75,36 +90,76 @@
       color: var(--text-secondary);
       margin-bottom: 24px;
     }
+    .dl-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .dl-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      border-radius: 8px;
+      background-color: var(--surface-step);
+      border: 1px solid var(--border-strong);
+    }
+    .dl-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .dl-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    .dl-size {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 12px;
       margin-bottom: 24px;
     }
     .btn-primary {
       display: inline-flex;
       align-items: center;
-      height: 44px;
+      height: 40px;
       padding: 0 20px;
       border-radius: 8px;
       background-color: var(--paper);
       color: var(--paper-ink);
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 500;
       text-decoration: none;
+      transition: background-color 150ms ease;
     }
+    .btn-primary:hover { background-color: #e5e0d5; }
     .btn-secondary {
       display: inline-flex;
       align-items: center;
-      height: 44px;
+      height: 40px;
       padding: 0 20px;
       border-radius: 8px;
       background-color: var(--surface-step);
       border: 1px solid var(--border-strong);
       color: var(--text-primary);
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 500;
       text-decoration: none;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .btn-secondary:hover {
+      background-color: #202532;
+      border-color: var(--text-secondary);
     }
     .note {
       font-family: var(--font-mono);
@@ -112,33 +167,111 @@
       color: var(--text-muted);
       padding-top: 16px;
       border-top: 1px solid var(--border);
+      word-break: break-word;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <a href="./" class="brand">
-      <span class="brand-mark" aria-hidden="true"></span>
+      <img src="./logo.jpg" alt="" class="brand-mark">
       <span>Veritas Obscura</span>
     </a>
     <main class="card">
-      <div class="meta">Order fulfilled</div>
-      <h1>Veritas Obscura Compendium, Vol. 1</h1>
-      <p>Thank you for supporting independent archival research. Your collector PDF covering Files 001 through 050 is ready for immediate download below. Save a permanent copy to your device.</p>
+      <div class="status-line">
+        <span class="dot" id="status-dot" aria-hidden="true"></span>
+        <span id="status-text">Checking order session</span>
+      </div>
+      <h1 id="heading">Veritas Obscura Compendium, Vol. 1</h1>
+      <p id="message">Paid editions are served exclusively through private post-checkout verification and never stored on public folders. Verifying your Stripe checkout session now.</p>
+      <div class="dl-list" id="dl-list" hidden></div>
       <div class="actions">
-        <a href="./downloads/veritas-obscura-compendium-vol1-50-files.pdf" class="btn-primary" download>Download Compendium Vol. 1 (PDF)</a>
         <a href="./" class="btn-secondary">Return to archive</a>
+        <a href="./#register" class="btn-secondary">Browse 360-file schedule</a>
       </div>
       <div class="note" id="ref-line">Receipt sent by Stripe from Look Time Life LLC</div>
     </main>
   </div>
   <script>
     (function () {
+      var API_BASE = window.VO_FULFILL_API || "";
       var params = new URLSearchParams(window.location.search);
-      var sid = params.get("session_id");
-      if (sid) {
-        document.getElementById("ref-line").textContent = "Reference: " + sid + " | Receipt sent by Look Time Life LLC";
+      var sid = (params.get("session_id") || "").trim();
+      var dot = document.getElementById("status-dot");
+      var statusText = document.getElementById("status-text");
+      var msg = document.getElementById("message");
+      var dlList = document.getElementById("dl-list");
+      var refLine = document.getElementById("ref-line");
+
+      function formatBytes(b) {
+        if (!b) return "PDF";
+        if (b > 1048576) return (b / 1048576).toFixed(1) + " MB PDF";
+        return Math.round(b / 1024) + " KB PDF";
       }
+
+      if (sid) {
+        refLine.textContent = "Reference: " + sid + " | Billed by Look Time Life LLC";
+      }
+
+      if (!sid) {
+        dot.className = "dot err";
+        statusText.textContent = "Checkout reference required";
+        msg.textContent = "No Stripe checkout session was found in this link. Return to this page using the redirect URL from your order confirmation, or purchase Vol. 1 from the archive storefront to receive your private signed download links.";
+        return;
+      }
+
+      if (!API_BASE) {
+        dot.className = "dot";
+        statusText.textContent = "Private delivery endpoint activating";
+        msg.textContent = "Your checkout reference has been recorded below. Paid PDF files are kept offline in private storage (never on public GitHub folders). Automated link issuance finishes activating once the fulfillment endpoint goes live; save your reference number from your Stripe email receipt.";
+        return;
+      }
+
+      fetch(API_BASE.replace(/\/$/, "") + "/api/fulfill?session_id=" + encodeURIComponent(sid))
+        .then(function (r) { return r.json().then(function (body) { return { status: r.status, body: body }; }); })
+        .then(function (res) {
+          if (res.status === 200 && res.body && res.body.ok && Array.isArray(res.body.downloads)) {
+            dot.className = "dot ok";
+            statusText.textContent = "Order verified";
+            msg.textContent = "Payment confirmed. Your private download links stay active for 60 minutes. Save permanent copies of both editions to your device.";
+            dlList.innerHTML = "";
+            res.body.downloads.forEach(function (item) {
+              var row = document.createElement("div");
+              row.className = "dl-item";
+              var meta = document.createElement("div");
+              meta.className = "dl-meta";
+              var t = document.createElement("span");
+              t.className = "dl-title";
+              t.textContent = item.label;
+              var sz = document.createElement("span");
+              sz.className = "dl-size";
+              sz.textContent = formatBytes(item.sizeBytes);
+              meta.appendChild(t);
+              meta.appendChild(sz);
+
+              var link = document.createElement("a");
+              link.className = "btn-primary";
+              link.href = item.url;
+              link.setAttribute("download", item.filename || "download.pdf");
+              link.textContent = "Download";
+              row.appendChild(meta);
+              row.appendChild(link);
+              dlList.appendChild(row);
+            });
+            dlList.hidden = false;
+            return;
+          }
+          dot.className = "dot err";
+          statusText.textContent = res.status === 503 ? "Fulfillment pending setup" : "Order not verified";
+          msg.textContent = (res.body && res.body.message)
+            ? res.body.message
+            : "We could not verify payment for this session reference. Check your Stripe email receipt or retry in a few moments.";
+        })
+        .catch(function () {
+          dot.className = "dot err";
+          statusText.textContent = "Verification unavailable";
+          msg.textContent = "The private verification service could not be reached right now. Wait a moment and refresh this page with your checkout reference intact.";
+        });
     })();
   </script>
 </body>

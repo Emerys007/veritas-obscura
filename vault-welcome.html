@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Redacted Vault | Veritas Obscura</title>
-  <meta name="robots" content="noindex">
+  <title>The Redacted Vault waitlist | Veritas Obscura</title>
+  <link rel="icon" type="image/jpeg" href="./logo.jpg">
+  <meta name="robots" content="noindex, nofollow">
   <style>
     :root {
       --bg: #0b0d11;
@@ -14,7 +15,7 @@
       --paper-ink: #12151c;
       --text-primary: #f4f1ea;
       --text-secondary: #a3acba;
-      --text-muted: #6e7787;
+      --text-muted: #768092;
       --border: rgba(244, 241, 234, 0.08);
       --border-strong: rgba(244, 241, 234, 0.16);
       --accent: #e11d48;
@@ -30,10 +31,7 @@
       min-height: 100vh;
       padding: 48px 24px;
     }
-    .wrap {
-      max-width: 840px;
-      margin: 0 auto;
-    }
+    .wrap { max-width: 720px; margin: 0 auto; }
     .brand {
       display: inline-flex;
       align-items: center;
@@ -44,19 +42,13 @@
       text-decoration: none;
       margin-bottom: 40px;
     }
-    .brand-mark {
-      width: 12px;
-      height: 16px;
-      background-color: var(--accent);
-      border-radius: 2px;
-    }
+    .brand-mark { width: 28px; height: 28px; border-radius: 14px; object-fit: cover; }
     .card {
       background-color: var(--surface);
       border: 1px solid var(--border);
       border-left: 3px solid var(--accent);
       border-radius: 12px;
       padding: 32px;
-      margin-bottom: 24px;
     }
     .meta {
       font-family: var(--font-mono);
@@ -64,84 +56,51 @@
       color: var(--text-secondary);
       margin-bottom: 12px;
     }
-    h1 {
-      font-size: 28px;
-      line-height: 1.25;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-    p {
-      font-size: 15px;
-      line-height: 1.6;
-      color: var(--text-secondary);
-      margin-bottom: 24px;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
+    h1 { font-size: 28px; line-height: 1.25; font-weight: 600; margin-bottom: 12px; }
+    p { font-size: 15px; line-height: 1.6; color: var(--text-secondary); margin-bottom: 24px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn-primary {
       display: inline-flex;
       align-items: center;
-      height: 44px;
+      height: 40px;
       padding: 0 20px;
       border-radius: 8px;
       background-color: var(--paper);
       color: var(--paper-ink);
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 500;
       text-decoration: none;
     }
     .btn-secondary {
       display: inline-flex;
       align-items: center;
-      height: 44px;
+      height: 40px;
       padding: 0 20px;
       border-radius: 8px;
       background-color: var(--surface-step);
       border: 1px solid var(--border-strong);
       color: var(--text-primary);
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 500;
       text-decoration: none;
-    }
-    .note {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-muted);
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <a href="./" class="brand">
-      <span class="brand-mark" aria-hidden="true"></span>
+      <img src="./logo.jpg" alt="" class="brand-mark">
       <span>Veritas Obscura</span>
     </a>
     <main class="card">
-      <div class="meta">Vault membership active</div>
-      <h1>Welcome to The Redacted Vault</h1>
-      <p>Your monthly Vault membership is active. Download Compendium Vol. 1 (Files 001 to 050), the opening 10-file reader pack, and the complete 180-file Season 1 JSON research register below.</p>
+      <div class="meta">Monthly billing paused</div>
+      <h1>The Redacted Vault opens with Vol. 2</h1>
+      <p>Paid monthly subscriptions are paused until Compendium Vol. 2 (Files 051 to 100) and the member portal are complete. Join the free waitlist on the main archive page to hear when recurring drops open, or pick up the one-time illustrated Vol. 1 casebook today.</p>
       <div class="actions">
-        <a href="./downloads/veritas-obscura-compendium-vol1-50-files.pdf" class="btn-primary" download>Download Compendium Vol. 1 (PDF)</a>
-        <a href="./downloads/veritas-obscura-10-files.pdf" class="btn-secondary" download>Download 10-File Reader Pack</a>
-        <a href="./data/syllabus_90_days.json" class="btn-secondary" download>Download 180-File JSON Register</a>
+        <a href="./#editions" class="btn-primary">Join the Vault waitlist</a>
+        <a href="./#look-inside" class="btn-secondary">Preview Compendium Vol. 1</a>
       </div>
-      <div class="note" id="ref-line">Subscription managed via Stripe by Look Time Life LLC</div>
     </main>
   </div>
-  <script>
-    (function () {
-      var params = new URLSearchParams(window.location.search);
-      var sid = params.get("session_id");
-      if (sid) {
-        document.getElementById("ref-line").textContent = "Reference: " + sid + " | Subscription billed by Look Time Life LLC";
-      }
-    })();
-  </script>
 </body>
 </html>
