@@ -194,7 +194,7 @@
   </div>
   <script>
     (function () {
-      var API_BASE = window.VO_FULFILL_API || "";
+      var API_BASE = window.VO_FULFILL_API || "https://veritas-obscura-api.vercel.app";
       var params = new URLSearchParams(window.location.search);
       var sid = (params.get("session_id") || "").trim();
       var dot = document.getElementById("status-dot");
