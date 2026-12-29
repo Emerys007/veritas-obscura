@@ -3,9 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Veritas Obscura | Declassified files and archival history</title>
+  <title>Veritas Obscura: declassified files and history films</title>
+  <link rel="canonical" href="https://emerys007.github.io/veritas-obscura/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://emerys007.github.io/veritas-obscura/">
+  <meta property="og:title" content="Veritas Obscura: declassified history, with the documents">
+  <meta property="og:description" content="Free PDF: ten declassified files with links to every source. A new documentary every day, made from public archives, court files and official inquiries.">
+  <meta property="og:image" content="https://emerys007.github.io/veritas-obscura/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="./assets/veritas_seal.png">
-  <meta name="description" content="Primary-source briefings, illustrated casebooks, and daily documentaries drawn from declassified public archives.">
+  <meta name="description" content="Free PDF: ten declassified files with links to every source. A new documentary every day, made from public archives, court files and official inquiries.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
@@ -1043,6 +1050,18 @@
       .section-title { font-size: 30px; }
       .inline-form { flex-direction: column; }
     }
+
+    .consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: 14px; line-height: 1.45; color: var(--text-2); }
+    .consent input { margin-top: 3px; accent-color: var(--accent); width: 16px; height: 16px; flex-shrink: 0; }
+    .form-note { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--text-2); }
+    .form-note a { text-decoration: underline; }
+    .col-state { white-space: nowrap; color: var(--text-2); width: 110px; }
+    a.col-title-main { display: block; }
+    .featured-edition { border-left-width: 1px; border-left-color: var(--hairline); }
+    .folio-row { border-left: none; }
+    .register-table tbody tr.is-active td:first-child { box-shadow: none; padding-left: 12px; }
+    @media (max-width: 640px) { .inline-form { flex-direction: column; } .register-table th:last-child, .col-state { display: none; } .col-date { width: 96px; white-space: normal; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
   </style>
 </head>
 <body>
@@ -1053,12 +1072,12 @@
         <span>Veritas Obscura</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
+        <a href="#schedule" class="nav-link">Films</a>
         <a href="#inside" class="nav-link">Inside Vol. 1</a>
         <a href="#editions" class="nav-link">Editions</a>
         <a href="#channels" class="nav-link">Channels</a>
-        <a href="#schedule" class="nav-link">Schedule</a>
       </nav>
-      <a href="#free-pack" class="nav-btn">Free 10-file pack</a>
+      <a href="#free-pack" class="nav-btn">Free PDF</a>
     </div>
   </header>
 
@@ -1068,119 +1087,121 @@
       <div class="wrap">
         <div class="hero-inner">
           <div class="hero-copy-block">
-            <div class="hero-meta">
-              <span class="hero-rule-dot" aria-hidden="true"></span>
-              <span>Season 1 · December 2026 to June 2027</span>
-            </div>
-            <h1 class="hero-title">Declassified history, indexed page by page</h1>
-            <p class="hero-sub">Primary-source dossiers, official federal exhibits, and daily 16:9 documentaries built strictly from public archives. No fiction.</p>
+            <h1 class="hero-title">Declassified history, with the documents</h1>
+            <p class="hero-sub">A new documentary every day, made from public archives, court files and official inquiries. No fiction. Start with ten files, free, with links to every source.</p>
             <div class="hero-actions">
-              <a href="https://buy.stripe.com/28EdR32qF2P43jHfS27ok1q" class="btn-primary">Get Vol. 1 casebook · $14</a>
-              <a href="#inside" class="btn-secondary">Look inside</a>
+              <a href="#free-pack" class="btn-primary">Get the free PDF</a>
+              <a href="https://buy.stripe.com/28EdR32qF2P43jHfS27ok1q" class="btn-secondary">Buy the Vol. 1 casebook, $14</a>
             </div>
           </div>
 
-          <div class="hero-stack-wrap" aria-label="Compendium Vol. 1 rendered pages">
-            <button type="button" class="folio-sheet back-left" data-zoom="./assets/spread_rwanda.jpg" data-title="Case Exhibit C: Rwanda 1994 Hourigan Memo and Dallaire Fax">
-              <img src="./assets/spread_rwanda.jpg" alt="Compendium Vol. 1 Rwanda 1994 comparison spread" width="280" height="362">
+          <div class="hero-stack-wrap" aria-label="Pages of Compendium Vol. 1">
+            <button type="button" class="folio-sheet back-left" data-zoom="./assets/folio-v3-oig.jpg" data-title="The night the jail stopped checking">
+              <img src="./assets/folio-v3-oig.jpg" alt="Casebook page: The night the jail stopped checking" width="280" height="362">
             </button>
-            <button type="button" class="folio-sheet back-right" data-zoom="./assets/spread_oig_summary.jpg" data-title="Case Exhibit A: DOJ OIG Special Report 23-085 (128-page audit)">
-              <img src="./assets/spread_oig_summary.jpg" alt="Compendium Vol. 1 DOJ OIG Report 23-085 exhibit spread" width="280" height="362">
+            <button type="button" class="folio-sheet back-right" data-zoom="./assets/folio-v3-rwanda.jpg" data-title="Two warnings from Kigali">
+              <img src="./assets/folio-v3-rwanda.jpg" alt="Casebook page: Two warnings from Kigali" width="280" height="362">
             </button>
-            <button type="button" class="folio-sheet front" data-zoom="./assets/spread_cover.jpg" data-title="Cover: Compendium Vol. 1 (Revised Edition 2.0 Illustrated)">
-              <img src="./assets/spread_cover.jpg" alt="Veritas Obscura Compendium Vol. 1 cover" width="300" height="388">
+            <button type="button" class="folio-sheet front" data-zoom="./assets/folio-v3-cover.jpg" data-title="The Third Edition">
+              <img src="./assets/folio-v3-cover.jpg" alt="Casebook page: The Third Edition" width="300" height="388">
             </button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule" class="section">
+      <div class="wrap">
+        <div class="register-top">
+          <div class="section-head" style="margin-bottom: 0;">
+            <h2 class="section-title">Films out now and coming next</h2>
+            <p class="section-sub">Long films come out on YouTube every day at 3 PM Eastern. Short files come out at noon and 7 PM Eastern on YouTube, Instagram, TikTok and Facebook until January 5. Only films that are finished and have a date are listed.</p>
+          </div>
+          <div id="register-count" class="register-count"></div>
         </div>
 
-        <div class="ledger-strip" aria-label="Archive figures">
-          <div class="ledger-item">
-            <div class="ledger-num">360</div>
-            <div class="ledger-label">Short dossiers · 2 per day</div>
-          </div>
-          <div class="ledger-item">
-            <div class="ledger-num">180</div>
-            <div class="ledger-label">Daily 16:9 YouTube docs</div>
-          </div>
-          <div class="ledger-item">
-            <div class="ledger-num">37</div>
-            <div class="ledger-label">Vol. 1 pages (+5 FOIA bonus)</div>
-          </div>
-          <div class="ledger-item">
-            <div class="ledger-num">24</div>
-            <div class="ledger-label">Live public archive portals</div>
-          </div>
+        <div class="tabs-underline" role="tablist" aria-label="Kind of film">
+          <button type="button" class="tab-btn active" id="tab-films" role="tab" aria-selected="true">Long films</button>
+          <button type="button" class="tab-btn" id="tab-shorts" role="tab" aria-selected="false">Short files</button>
         </div>
+
+        <div class="controls-bar">
+          <input type="search" id="search-input" class="search-input" placeholder="Search titles" aria-label="Search titles">
+        </div>
+
+        <table class="register-table">
+          <thead id="register-head"><tr><th>Release (Eastern)</th><th>Title</th><th>Status</th></tr></thead>
+          <tbody id="register-body"><tr><td colspan="3" style="color: var(--text-3);">Loading the list</td></tr></tbody>
+        </table>
       </div>
     </section>
 
     <section id="inside" class="section">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-index mono">01 · Compendium Vol. 1</div>
-          <h2 class="section-title">Inspect the actual pages</h2>
-          <p class="section-sub">Select any plate below to preview Revised Edition 2.0 on the reading table, or click the page to zoom full size.</p>
+          <h2 class="section-title">Look inside Compendium Vol. 1</h2>
+          <p class="section-sub">These are pages from the Third Edition. Choose one, then click it to see it full size.</p>
         </div>
 
         <div class="specimen-layout">
           <div class="specimen-stage">
-            <button type="button" class="specimen-plate-btn" id="specimen-zoom-btn" aria-label="Zoom selected page">
-              <img id="specimen-img" src="./assets/spread_oig_summary.jpg" alt="DOJ OIG Report 23-085 exhibit summary page">
+            <button type="button" class="specimen-plate-btn" id="specimen-zoom-btn" aria-label="Enlarge the page">
+              <img id="specimen-img" src="./assets/folio-v3-oig.jpg" alt="The night the jail stopped checking">
             </button>
             <div class="specimen-bar">
-              <span id="specimen-caption">Case Exhibit A: 128-page DOJ OIG 23-085 forensic summary &amp; SHU diagram</span>
-              <span class="specimen-bar-meta" id="specimen-page">Page 3 of 37</span>
+              <span id="specimen-caption">The night the jail stopped checking</span>
+              <span class="specimen-bar-meta" id="specimen-page">Page 4 of 65</span>
             </div>
           </div>
 
-          <div class="folio-index" role="list" aria-label="Preview spreads">
-            <button type="button" class="folio-row" data-src="./assets/spread_cover.jpg" data-cap="Cover &amp; editorial standard · Files 001 to 050" data-page="Page 1 of 37">
-              <span class="folio-num">01</span>
+          <div class="folio-index" aria-label="Pages to preview">
+            <button type="button" class="folio-row" data-src="./assets/folio-v3-cover.jpg" data-cap="The Third Edition" data-page="Page 1 of 65">
+              <span class="folio-num">1</span>
               <span>
-                <span class="folio-row-title" style="display:block;">Cover and editorial standard</span>
-                <span class="folio-row-sub" style="display:block;">Circular seal, print index, primary-source note</span>
+                <span class="folio-row-title" style="display:block;">The Third Edition</span>
+                <span class="folio-row-sub" style="display:block;">Compendium Vol. 1</span>
               </span>
             </button>
-            <button type="button" class="folio-row active" data-src="./assets/spread_oig_summary.jpg" data-cap="Case Exhibit A: 128-page DOJ OIG 23-085 forensic summary &amp; SHU diagram" data-page="Page 3 of 37">
-              <span class="folio-num">02</span>
+            <button type="button" class="folio-row active" data-src="./assets/folio-v3-oig.jpg" data-cap="The night the jail stopped checking" data-page="Page 4 of 65">
+              <span class="folio-num">4</span>
               <span>
-                <span class="folio-row-title" style="display:block;">DOJ OIG Report 23-085 summary</span>
-                <span class="folio-row-sub" style="display:block;">Verified 128-page audit, portraits, Fig. 4.4 layout</span>
+                <span class="folio-row-title" style="display:block;">The night the jail stopped checking</span>
+                <span class="folio-row-sub" style="display:block;">Exhibit A</span>
               </span>
             </button>
-            <button type="button" class="folio-row" data-src="./assets/spread_oig_cell.jpg" data-cap="Official plates: Cell Z06-220 steel door, interior &amp; station sightline" data-page="Page 4 of 37">
-              <span class="folio-num">03</span>
+            <button type="button" class="folio-row" data-src="./assets/folio-v3-rwanda.jpg" data-cap="Two warnings from Kigali" data-page="Page 8 of 65">
+              <span class="folio-num">8</span>
               <span>
-                <span class="folio-row-title" style="display:block;">Cell Z06-220 photographic plates</span>
-                <span class="folio-row-sub" style="display:block;">Official DOJ Fig. 4.8, 4.10, and 4.11 exhibits</span>
+                <span class="folio-row-title" style="display:block;">Two warnings from Kigali</span>
+                <span class="folio-row-sub" style="display:block;">Exhibit C</span>
               </span>
             </button>
-            <button type="button" class="folio-row" data-src="./assets/spread_oig_cameras.jpg" data-cap="Official diagram: DVR 1 recording vs. failed DVR 2 camera coverage" data-page="Page 6 of 37">
-              <span class="folio-num">04</span>
+            <button type="button" class="folio-row" data-src="./assets/folio-v3-deal.jpg" data-cap="The agreement the victims were not told about" data-page="Page 6 of 65">
+              <span class="folio-num">6</span>
               <span>
-                <span class="folio-row-title" style="display:block;">Camera coverage &amp; DVR 2 timeline</span>
-                <span class="folio-row-sub" style="display:block;">DOJ Fig. 6.1, 6.4, and 6.5 with dated table</span>
+                <span class="folio-row-title" style="display:block;">The agreement the victims were not told about</span>
+                <span class="folio-row-sub" style="display:block;">Exhibit B</span>
               </span>
             </button>
-            <button type="button" class="folio-row" data-src="./assets/spread_rwanda.jpg" data-cap="Case Exhibit C: Rwanda 1994 Hourigan Memo &amp; French judicial probes" data-page="Page 8 of 37">
-              <span class="folio-num">05</span>
+            <button type="button" class="folio-row" data-src="./assets/folio-v3-jfk.jpg" data-cap="A tape, a photograph and a liaison" data-page="Page 10 of 65">
+              <span class="folio-num">10</span>
               <span>
-                <span class="folio-row-title" style="display:block;">Rwanda 1994 judicial inquiries</span>
-                <span class="folio-row-sub" style="display:block;">Eight verified portraits &amp; 1994 to 2018 comparison</span>
+                <span class="folio-row-title" style="display:block;">A tape, a photograph and a liaison</span>
+                <span class="folio-row-sub" style="display:block;">Exhibit D</span>
               </span>
             </button>
-            <button type="button" class="folio-row" data-src="./assets/spread_jfk.jpg" data-cap="Case Exhibit D: JFK 1963 Mexico City tapes &amp; George Joannides" data-page="Page 9 of 37">
-              <span class="folio-num">06</span>
+            <button type="button" class="folio-row" data-src="./assets/folio-v3-northwoods.jpg" data-cap="Cuba proposals and the Senate hearings" data-page="Page 12 of 65">
+              <span class="folio-num">12</span>
               <span>
-                <span class="folio-row-title" style="display:block;">JFK 1963 Mexico City &amp; HSCA</span>
-                <span class="folio-row-sub" style="display:block;">Dealey Plaza, Warren Commission, NARA links</span>
+                <span class="folio-row-title" style="display:block;">Cuba proposals and the Senate hearings</span>
+                <span class="folio-row-sub" style="display:block;">Exhibit E</span>
               </span>
             </button>
-            <button type="button" class="folio-row" data-src="./assets/spread_northwoods.jpg" data-cap="Case Exhibit E: Operation Northwoods 1962 &amp; 1975 Church hearings" data-page="Page 10 of 37">
-              <span class="folio-num">07</span>
+            <button type="button" class="folio-row" data-src="./assets/folio-v3-iceworm.jpg" data-cap="Project Iceworm" data-page="Page 14 of 65">
+              <span class="folio-num">14</span>
               <span>
-                <span class="folio-row-title" style="display:block;">Operation Northwoods &amp; Church</span>
-                <span class="folio-row-sub" style="display:block;">Declassified JCS memo scan &amp; Senate hearing</span>
+                <span class="folio-row-title" style="display:block;">Project Iceworm</span>
+                <span class="folio-row-sub" style="display:block;">File 001</span>
               </span>
             </button>
           </div>
@@ -1191,165 +1212,106 @@
     <section id="editions" class="section">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-index mono">02 · Editions</div>
-          <h2 class="section-title">Read the dossiers directly</h2>
-          <p class="section-sub">One-time illustrated collector casebook, honest waitlist for Vol. 2 monthly drops, and the complimentary opening ten-file pack.</p>
+          <h2 class="section-title">Read the files</h2>
+          <p class="section-sub">One casebook, and a free edition to try first.</p>
         </div>
 
         <article class="featured-edition">
           <div class="edition-pair" aria-hidden="true">
-            <img src="./assets/spread_cover.jpg" alt="" class="edition-page-a" loading="lazy">
-            <img src="./assets/spread_oig_cameras.jpg" alt="" class="edition-page-b" loading="lazy">
+            <img src="./assets/folio-v3-cover.jpg" alt="" class="edition-page-a" loading="lazy">
+            <img src="./assets/folio-v3-rwanda.jpg" alt="" class="edition-page-b" loading="lazy">
           </div>
           <div>
-            <div class="edition-kicker">Collector edition · Two-PDF bundle</div>
-            <h3 class="edition-heading">Compendium Vol. 1 + FOIA Guide</h3>
-            <p class="edition-copy">A 37-page illustrated casebook covering Files 001 to 050, bundled with the 5-page Primary-Source FOIA &amp; Archive Companion Guide.</p>
+            <h3 class="edition-heading">Compendium Vol. 1 and the records guide</h3>
+            <p class="edition-copy">Files 001 to 050 on 65 illustrated pages, plus a 5-page guide to finding and requesting government records. Two PDF files, yours to keep. The Third Edition, from December 2026, was rewritten from the sources and corrects errors in the earlier ones.</p>
             <ul class="feature-list">
-              <li>
-                <svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12l5 5L20 7"/></svg>
-                <span>Five illustrated deep-dive exhibits with official DOJ OIG 23-085 plates</span>
-              </li>
-              <li>
-                <svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12l5 5L20 7"/></svg>
-                <span>Full dossiers and verified portraits across Files 001 to 050</span>
-              </li>
-              <li>
-                <svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12l5 5L20 7"/></svg>
-                <span>24 clickable primary-source repositories checked HTTP 200</span>
-              </li>
-              <li>
-                <svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12l5 5L20 7"/></svg>
-                <span>Bonus 5-page federal FOIA playbook and 100-file reading tracker</span>
-              </li>
+              <li><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Five illustrated exhibits with official figures and scanned documents</span></li>
+              <li><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>A page for every file, with its sources and what is still disputed</span></li>
+              <li><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>A picture for every file, each with its author and licence</span></li>
+              <li><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>24 archive and reading-room links</span></li>
+              <li><svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>A request letter you can copy for your own records search</span></li>
             </ul>
             <div class="purchase-row">
               <div class="price-display">
                 <span class="price-amount">$14</span>
-                <span class="price-note">one-time</span>
+                <span class="price-note">US dollars, once</span>
               </div>
-              <a href="https://buy.stripe.com/28EdR32qF2P43jHfS27ok1q" class="btn-primary">Purchase Vol. 1</a>
+              <a href="https://buy.stripe.com/28EdR32qF2P43jHfS27ok1q" class="btn-primary">Buy Vol. 1</a>
             </div>
-            <p class="delivery-note">Delivered via private 1-hour signed download links after Stripe checkout verification.</p>
+            <p class="delivery-note">Stripe takes the payment under our account name, TradePass Exam Prep. Your download links appear right after checkout and work for one hour, so save both files.</p>
           </div>
         </article>
 
         <div class="companions-grid">
-          <div class="companion-col" id="vault-waitlist">
-            <div>
-              <div class="edition-kicker">Opening with Vol. 2 · Free waitlist</div>
-              <h3 class="companion-title">The Redacted Vault</h3>
-              <p class="companion-desc">Monthly subscriptions are paused until Compendium Vol. 2 (Files 051 to 100) and the member portal are built. Leave your email for one launch notice. No card charged today.</p>
-            </div>
-            <form id="vault-form" novalidate>
-              <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-              <div class="inline-form">
-                <input type="email" name="email" class="form-input" placeholder="you@example.com" aria-label="Email for Vault waitlist" required>
-                <button type="submit" class="btn-secondary">Join waitlist</button>
-              </div>
-              <div class="form-status" id="vault-status" role="status"></div>
-            </form>
-          </div>
-
           <div class="companion-col" id="free-pack">
             <div>
-              <div class="edition-kicker">Complimentary PDF · 8 pages</div>
-              <h3 class="companion-title">10 Declassified Files</h3>
-              <p class="companion-desc">Updated starter pack covering Files 001 to 010 with archival photos and clickable source links, from Project Iceworm to Project Sunshine.</p>
+              <h3 class="companion-title">10 declassified files, free</h3>
+              <p class="companion-desc">Files 001 to 010 on 12 pages, from the base under Greenland's ice to Project Sunshine, with pictures and links to every source.</p>
             </div>
             <form id="free-form" novalidate>
               <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
               <div class="inline-form">
-                <input type="email" name="email" class="form-input" placeholder="you@example.com" aria-label="Email for free 10-file pack" required>
-                <button type="submit" class="btn-secondary">Send free PDF</button>
+                <input type="email" name="email" class="form-input" placeholder="you@example.com" aria-label="Your email for the free PDF" required>
+                <button type="submit" class="btn-primary">Get the free PDF</button>
               </div>
+              <label class="consent"><input type="checkbox" name="news"> Also email me when Vol. 2 opens. Unsubscribe whenever you like.</label>
+              <p class="form-note">We keep your address so we can send you a corrected copy if we fix a mistake in this PDF. <a href="./privacy.html">How we use your data</a></p>
               <div class="form-status" id="free-status" role="status"></div>
-              <a href="./downloads/veritas-obscura-10-files.pdf" id="free-direct-link" class="btn-primary" style="display: none; margin-top: 8px;" download>Download 10-file PDF</a>
+              <a href="./downloads/veritas-obscura-10-files.pdf" id="free-direct-link" class="btn-primary" style="display: none; margin-top: 8px;" download>Download the PDF</a>
+            </form>
+          </div>
+
+          <div class="companion-col" id="vault-waitlist">
+            <div>
+              <h3 class="companion-title">Tell me when Vol. 2 opens</h3>
+              <p class="companion-desc">Vol. 2 will hold files 051 to 100. It is not on sale yet. Leave your email and we will write to you once, when it opens.</p>
+            </div>
+            <form id="vault-form" novalidate>
+              <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <div class="inline-form">
+                <input type="email" name="email" class="form-input" placeholder="you@example.com" aria-label="Your email for the Vol. 2 notice" required>
+                <button type="submit" class="btn-secondary">Tell me</button>
+              </div>
+              <p class="form-note">We use it for that one email only. <a href="./privacy.html">How we use your data</a></p>
+              <div class="form-status" id="vault-status" role="status"></div>
             </form>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="channels" class="section">
+    <section id="channels" class="section" style="border-bottom: none;">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-index mono">03 · Broadcast channels</div>
-          <h2 class="section-title">Follow the daily filings</h2>
-          <p class="section-sub">Two short dossiers daily across vertical platforms, plus a standalone 16:9 YouTube documentary every afternoon at 15:00 EST.</p>
+          <h2 class="section-title">Follow the channel</h2>
+          <p class="section-sub">Spotted a mistake in a film or a file? Tell us in a comment, with the record that shows it.</p>
         </div>
 
         <div class="channels-list">
+          <a href="https://www.youtube.com/@VeritaObscura" target="_blank" rel="noopener" class="channel-row">
+            <span class="channel-name">YouTube</span>
+            <span class="channel-handle">@VeritaObscura</span>
+            <span class="channel-desc">Long films every day at 3 PM Eastern, with all the sources</span>
+            <svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
           <a href="https://www.instagram.com/veritaobscura/" target="_blank" rel="noopener" class="channel-row">
             <span class="channel-name">Instagram</span>
             <span class="channel-handle">@veritaobscura</span>
-            <span class="channel-desc">Daily vertical reels at 12:00 and 19:00 EST</span>
-            <svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            <span class="channel-desc">Short files</span>
+            <svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
           </a>
           <a href="https://www.tiktok.com/@veritaobscura" target="_blank" rel="noopener" class="channel-row">
             <span class="channel-name">TikTok</span>
             <span class="channel-handle">@veritaobscura</span>
-            <span class="channel-desc">Daily archival dossiers at 12:00 and 19:00 EST</span>
-            <svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M9 7h8v8"/></svg>
-          </a>
-          <a href="https://www.youtube.com/@veritaobscura" target="_blank" rel="noopener" class="channel-row">
-            <span class="channel-name">YouTube</span>
-            <span class="channel-handle">@veritaobscura</span>
-            <span class="channel-desc">Daily standalone 16:9 documentaries at 15:00 EST plus Shorts</span>
-            <svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            <span class="channel-desc">Short files</span>
+            <svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
           </a>
           <a href="https://www.facebook.com/profile.php?id=61597983419563" target="_blank" rel="noopener" class="channel-row">
             <span class="channel-name">Facebook</span>
             <span class="channel-handle">Veritas Obscura</span>
-            <span class="channel-desc">Daily archival video briefings</span>
-            <svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            <span class="channel-desc">Short files</span>
+            <svg class="icon-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
           </a>
-        </div>
-      </div>
-    </section>
-
-    <section id="schedule" class="section" style="border-bottom: none;">
-      <div class="wrap">
-        <div class="register-top">
-          <div class="section-head" style="margin-bottom: 0;">
-            <div class="section-index mono">04 · Publication register</div>
-            <h2 class="section-title">6-month broadcast schedule</h2>
-            <p class="section-sub">Search every dossier and daily widescreen documentary from December 23, 2026 through June 20, 2027.</p>
-          </div>
-          <div id="register-count" class="register-count">360 files</div>
-        </div>
-
-        <div class="tabs-underline" role="tablist" aria-label="Schedule type">
-          <button type="button" class="tab-btn active" id="tab-shorts" role="tab" aria-selected="true">360 short dossiers</button>
-          <button type="button" class="tab-btn" id="tab-yt" role="tab" aria-selected="false">180 daily YouTube docs</button>
-        </div>
-
-        <div class="controls-bar">
-          <input type="search" id="search-input" class="search-input" placeholder="Search file number, title, or location" aria-label="Search register">
-          <select id="pillar-filter" class="filter-select" aria-label="Filter by division or status">
-            <option value="">All divisions</option>
-          </select>
-        </div>
-
-        <table class="register-table">
-          <thead id="register-head">
-            <tr>
-              <th>File</th>
-              <th>Broadcast (EST)</th>
-              <th>Dossier</th>
-              <th class="col-origin">Origin</th>
-              <th class="col-division">Division</th>
-            </tr>
-          </thead>
-          <tbody id="register-body">
-            <tr>
-              <td colspan="5" style="color: var(--text-3);">Loading archival schedule</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="load-more-wrap" id="load-more-wrap" style="display: none;">
-          <button type="button" id="load-more-btn" class="btn-secondary">Show all records</button>
         </div>
       </div>
     </section>
@@ -1358,13 +1320,14 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <div class="footer-brand">
-        <img src="./assets/veritas_logo_light.png" alt="Veritas Obscura logo" class="brand-logo-img" width="36" height="36" style="width:36px;height:36px;">
-        <span>Veritas Obscura · Real declassified files and strange history</span>
+        <img src="./assets/veritas_logo_light.png" alt="" class="brand-logo-img" width="36" height="36" style="width:36px;height:36px;">
+        <span>Veritas Obscura. Real declassified files, no fiction.</span>
       </div>
       <div class="footer-links">
+        <a href="./privacy.html">Privacy</a>
+        <a href="https://www.youtube.com/@VeritaObscura" target="_blank" rel="noopener">YouTube</a>
         <a href="https://www.instagram.com/veritaobscura/" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.tiktok.com/@veritaobscura" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://www.youtube.com/@veritaobscura" target="_blank" rel="noopener">YouTube</a>
         <a href="https://www.facebook.com/profile.php?id=61597983419563" target="_blank" rel="noopener">Facebook</a>
       </div>
     </div>
@@ -1376,272 +1339,84 @@
         <span class="lightbox-title" id="lightbox-title">Page preview</span>
         <button type="button" class="lightbox-close" id="lightbox-close">Close</button>
       </div>
-      <img id="lightbox-img" src="" alt="Enlarged page preview">
+      <img id="lightbox-img" src="" alt="Enlarged page">
     </div>
   </div>
 
   <script>
     (function () {
-      var HS_PORTAL_ID = "8886743";
-      var HS_FORM_GUID = "2cc9be83-b457-4e7b-817d-ba62cfe33c24";
+      var FORM = "https://api.hsforms.com/submissions/v3/integration/submit/8886743/2cc9be83-b457-4e7b-817d-ba62cfe33c24";
+      var $ = function (id) { return document.getElementById(id); };
 
-      // Lightbox helper
-      var lb = document.getElementById("lightbox");
-      var lbImg = document.getElementById("lightbox-img");
-      var lbTitle = document.getElementById("lightbox-title");
-      var lbClose = document.getElementById("lightbox-close");
-      function openZoom(src, title) {
-        lbImg.src = src;
-        lbTitle.textContent = title;
-        lb.hidden = false;
-      }
-      lbClose.addEventListener("click", function () { lb.hidden = true; });
-      lb.addEventListener("click", function (ev) { if (ev.target === lb) lb.hidden = true; });
-      document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") lb.hidden = true; });
-
-      // Hero fanned pages open zoom directly
-      document.querySelectorAll(".folio-sheet").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          openZoom(btn.getAttribute("data-zoom"), btn.getAttribute("data-title"));
-        });
+      // Enlarged page
+      var lb = $("lightbox"), back = null;
+      function openZoom(src, title) { back = document.activeElement; $("lightbox-img").src = src; $("lightbox-title").textContent = title; lb.hidden = false; $("lightbox-close").focus(); }
+      function closeZoom() { if (lb.hidden) return; lb.hidden = true; if (back) back.focus(); }
+      $("lightbox-close").addEventListener("click", closeZoom);
+      lb.addEventListener("click", function (ev) { if (ev.target === lb) closeZoom(); });
+      document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeZoom(); });
+      document.querySelectorAll(".folio-sheet").forEach(function (b) {
+        b.addEventListener("click", function () { openZoom(b.getAttribute("data-zoom"), b.getAttribute("data-title")); });
       });
-
-      // Interactive folio specimen selector
-      var specImg = document.getElementById("specimen-img");
-      var specCap = document.getElementById("specimen-caption");
-      var specPage = document.getElementById("specimen-page");
-      var specZoomBtn = document.getElementById("specimen-zoom-btn");
-      var activeSrc = "./assets/spread_oig_summary.jpg";
-      var activeTitle = "Case Exhibit A: 128-page DOJ OIG 23-085 forensic summary & SHU diagram";
-      specZoomBtn.addEventListener("click", function () { openZoom(activeSrc, activeTitle); });
-
+      var specImg = $("specimen-img"), src = specImg.getAttribute("src"), cap = specImg.alt;
+      $("specimen-zoom-btn").addEventListener("click", function () { openZoom(src, cap); });
       document.querySelectorAll(".folio-row").forEach(function (row) {
         row.addEventListener("click", function () {
           document.querySelectorAll(".folio-row").forEach(function (r) { r.classList.remove("active"); });
           row.classList.add("active");
-          var nextSrc = row.getAttribute("data-src");
-          activeSrc = nextSrc;
-          activeTitle = row.getAttribute("data-cap");
-          specImg.style.opacity = "0.25";
-          setTimeout(function () {
-            specImg.src = nextSrc;
-            specImg.alt = activeTitle;
-            specCap.textContent = activeTitle;
-            specPage.textContent = row.getAttribute("data-page");
-            specImg.style.opacity = "1";
-          }, 110);
+          src = row.getAttribute("data-src"); cap = row.getAttribute("data-cap");
+          specImg.src = src; specImg.alt = cap; $("specimen-caption").textContent = cap; $("specimen-page").textContent = row.getAttribute("data-page");
         });
       });
 
-      // HubSpot Forms v3 public submission
-      function submitLead(email, sourceTag) {
-        var endpoint = "https://api.hsforms.com/submissions/v3/integration/submit/" + HS_PORTAL_ID + "/" + HS_FORM_GUID;
-        return fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            fields: [{ objectTypeId: "0-1", name: "email", value: email }],
-            context: { pageUri: window.location.href, pageName: "Veritas Obscura | " + sourceTag }
-          })
-        }).then(function (r) { return { ok: r.ok, status: r.status }; })
-          .catch(function () { return { ok: false }; });
+      // Emails
+      function send(email, what) {
+        return fetch(FORM, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+          fields: [{ objectTypeId: "0-1", name: "email", value: email }],
+          context: { pageUri: location.origin + location.pathname, pageName: "Veritas Obscura, " + what }
+        }) }).then(function (r) { return r.ok; }).catch(function () { return false; });
       }
-
-      function validEmail(s) {
-        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
-      }
-
-      var vaultForm = document.getElementById("vault-form");
-      var vaultStatus = document.getElementById("vault-status");
-      vaultForm.addEventListener("submit", function (ev) {
-        ev.preventDefault();
-        if (vaultForm.website.value) return;
-        var email = vaultForm.email.value.trim();
-        if (!validEmail(email)) {
-          vaultStatus.className = "form-status";
-          vaultStatus.textContent = "Enter a valid email address";
-          return;
-        }
-        vaultStatus.className = "form-status";
-        vaultStatus.textContent = "Saving";
-        submitLead(email, "Vault Waitlist").then(function (res) {
-          if (res.ok) {
-            vaultStatus.className = "form-status ok";
-            vaultStatus.textContent = "Waitlist recorded. One email when Vol. 2 opens.";
-            vaultForm.email.value = "";
-          } else {
-            vaultStatus.textContent = "Unable to submit right now. Please try again.";
-          }
+      function wire(form, status, what, done) {
+        form.addEventListener("submit", function (ev) {
+          ev.preventDefault(); if (form.website.value) return;
+          var email = form.email.value.trim(), submit = form.querySelector('button[type="submit"]'); status.className = "form-status";
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = "Enter an email address, like you@example.com."; form.email.focus(); return; }
+          status.textContent = "Saving"; submit.disabled = true;
+          send(email, what()).then(function (ok) {
+            if (!ok) { status.textContent = "That did not go through. Check the address and try again."; return; }
+            status.className = "form-status ok"; form.email.value = ""; done();
+          }).finally(function () { submit.disabled = false; });
         });
+      }
+      wire($("vault-form"), $("vault-status"), function () { return "Vol. 2 notice"; }, function () { $("vault-status").textContent = "Saved. We will write once, when Vol. 2 opens."; });
+      wire($("free-form"), $("free-status"), function () { return $("free-form").news.checked ? "free PDF and Vol. 2 notice" : "free PDF, corrections only"; }, function () {
+        $("free-status").textContent = "Your download has started. If it has not, use the button below."; var a = $("free-direct-link"); a.style.display = "inline-flex"; a.click();
       });
 
-      var freeForm = document.getElementById("free-form");
-      var freeStatus = document.getElementById("free-status");
-      var freeLink = document.getElementById("free-direct-link");
-      freeForm.addEventListener("submit", function (ev) {
-        ev.preventDefault();
-        if (freeForm.website.value) return;
-        var email = freeForm.email.value.trim();
-        if (!validEmail(email)) {
-          freeStatus.className = "form-status";
-          freeStatus.textContent = "Enter a valid email address";
-          return;
-        }
-        freeStatus.className = "form-status";
-        freeStatus.textContent = "Preparing download";
-        submitLead(email, "Free 10-File Pack").then(function (res) {
-          if (res.ok) {
-            freeStatus.className = "form-status ok";
-            freeStatus.textContent = "Confirmed. Download unlocked below.";
-            freeLink.style.display = "inline-flex";
-            freeLink.click();
-          } else {
-            freeStatus.textContent = "Could not save email right now. Please try again.";
-          }
-        });
-      });
-
-      // Broadcast Register
-      var mode = "shorts";
-      var shortsData = [];
-      var ytData = [];
-      var showAll = false;
-      var headEl = document.getElementById("register-head");
-      var bodyEl = document.getElementById("register-body");
-      var searchEl = document.getElementById("search-input");
-      var filterEl = document.getElementById("pillar-filter");
-      var countEl = document.getElementById("register-count");
-      var moreWrap = document.getElementById("load-more-wrap");
-      var moreBtn = document.getElementById("load-more-btn");
-      var tabShorts = document.getElementById("tab-shorts");
-      var tabYt = document.getElementById("tab-yt");
-
-      function pad3(n) {
-        var s = String(n);
-        while (s.length < 3) s = "0" + s;
-        return s;
-      }
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      function rebuildFilterOptions() {
-        filterEl.innerHTML = "";
-        var optAll = document.createElement("option");
-        optAll.value = "";
-        optAll.textContent = mode === "shorts" ? "All divisions" : "All statuses";
-        filterEl.appendChild(optAll);
-        var set = {};
-        (mode === "shorts" ? shortsData : ytData).forEach(function (d) {
-          var key = mode === "shorts" ? d.pillar : d.status;
-          if (key) set[key] = true;
-        });
-        Object.keys(set).sort().forEach(function (k) {
-          var opt = document.createElement("option");
-          opt.value = k;
-          opt.textContent = mode === "shorts"
-            ? k
-            : (k === "ready" ? "Scheduled" : (k.charAt(0).toUpperCase() + k.slice(1)));
-          filterEl.appendChild(opt);
-        });
-      }
-
+      // Films and shorts: a title links to YouTube only once it is public
+      var data = { films: [], shorts: [] }, mode = "films";
+      var fmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+      function cell(tag, cls, text) { var c = document.createElement(tag); if (cls) c.className = cls; c.textContent = text; return c; }
       function render() {
-        var q = searchEl.value.trim().toLowerCase();
-        var fv = filterEl.value;
-        if (mode === "shorts") {
-          headEl.innerHTML = '<tr><th>File</th><th>Broadcast (EST)</th><th>Dossier</th><th class="col-origin">Origin</th><th class="col-division">Division</th></tr>';
-          var filtered = shortsData.filter(function (item) {
-            if (fv && item.pillar !== fv) return false;
-            if (!q) return true;
-            return ("file " + pad3(item.file_number) + " " + item.title + " " + item.year_location + " " + item.pillar + " " + item.research_brief).toLowerCase().indexOf(q) !== -1;
-          });
-          countEl.textContent = filtered.length + (filtered.length === 1 ? " file" : " files");
-          var slice = filtered.slice(0, (showAll || q || fv) ? filtered.length : 20);
-          if (!slice.length) {
-            bodyEl.innerHTML = '<tr><td colspan="5" style="color: var(--text-3);">No matching files in the register</td></tr>';
-            moreWrap.style.display = "none";
-            return;
-          }
-          bodyEl.innerHTML = slice.map(function (item) {
-            var cls = item.scheduled_date <= "2026-12-24" ? ' class="is-active"' : "";
-            return "<tr" + cls + ">" +
-              '<td class="col-file">' + pad3(item.file_number) + "</td>" +
-              '<td class="col-date">' + escapeHtml(item.scheduled_date + " " + item.slot_est.replace(" EST", "")) + "</td>" +
-              '<td><div class="col-title-main">' + escapeHtml(item.title) + '</div><div class="col-title-sub">' + escapeHtml(item.research_brief) + "</div></td>" +
-              '<td class="col-origin">' + escapeHtml(item.year_location) + "</td>" +
-              '<td class="col-division">' + escapeHtml(item.pillar) + "</td>" +
-              "</tr>";
-          }).join("");
-          moreWrap.style.display = (!showAll && !q && !fv && filtered.length > 20) ? "flex" : "none";
-          moreBtn.textContent = "Show all " + filtered.length + " files";
-        } else {
-          headEl.innerHTML = '<tr><th>Doc</th><th>Release (EST)</th><th>Documentary title</th><th class="col-origin">Related files</th><th class="col-division">Status</th></tr>';
-          var filteredY = ytData.filter(function (item) {
-            if (fv && item.status !== fv) return false;
-            if (!q) return true;
-            return ("doc " + pad3(item.doc_number) + " " + item.title + " " + item.scheduled_date + " " + item.status).toLowerCase().indexOf(q) !== -1;
-          });
-          countEl.textContent = filteredY.length + (filteredY.length === 1 ? " documentary" : " documentaries");
-          var sliceY = filteredY.slice(0, (showAll || q || fv) ? filteredY.length : 20);
-          if (!sliceY.length) {
-            bodyEl.innerHTML = '<tr><td colspan="5" style="color: var(--text-3);">No matching documentaries</td></tr>';
-            moreWrap.style.display = "none";
-            return;
-          }
-          bodyEl.innerHTML = sliceY.map(function (item) {
-            var cls = item.status === "published" ? ' class="is-active"' : "";
-            var range = item.related_file_start === item.related_file_end
-              ? "File " + pad3(item.related_file_start)
-              : "Files " + pad3(item.related_file_start) + " to " + pad3(item.related_file_end);
-            var stLabel = item.status === "published" ? "Published" : (item.status === "ready" ? "Scheduled" : "Planned");
-            return "<tr" + cls + ">" +
-              '<td class="col-file">' + pad3(item.doc_number) + "</td>" +
-              '<td class="col-date">' + escapeHtml(item.scheduled_date + " 15:00") + "</td>" +
-              '<td><div class="col-title-main">' + escapeHtml(item.title) + "</div></td>" +
-              '<td class="col-origin mono">' + escapeHtml(range) + "</td>" +
-              '<td class="col-division">' + escapeHtml(stLabel) + "</td>" +
-              "</tr>";
-          }).join("");
-          moreWrap.style.display = (!showAll && !q && !fv && filteredY.length > 20) ? "flex" : "none";
-          moreBtn.textContent = "Show all " + filteredY.length + " documentaries";
-        }
+        var q = $("search-input").value.trim().toLowerCase(), now = Date.now(), body = $("register-body");
+        var list = data[mode].filter(function (x) { return !q || (x.title + " " + (x.n || "")).toLowerCase().indexOf(q) !== -1; });
+        $("register-count").textContent = list.length + (mode === "films" ? (list.length === 1 ? " film" : " films") : (list.length === 1 ? " short" : " shorts"));
+        body.textContent = "";
+        if (!list.length) { var tr0 = document.createElement("tr"), td0 = cell("td", "", "No title matches. Try another word."); td0.colSpan = 3; tr0.appendChild(td0); body.appendChild(tr0); return; }
+        list.forEach(function (x) {
+          var out = new Date(x.at).getTime() + 10 * 60000 < now, tr = document.createElement("tr"); var isPublic = out && !!x.id; if (isPublic) tr.className = "is-active";
+          tr.appendChild(cell("td", "col-date", fmt.format(new Date(x.at))));
+          var td = document.createElement("td"), t = cell(isPublic ? "a" : "div", "col-title-main", x.title);
+          if (t.tagName === "A") { t.href = "https://www.youtube.com/watch?v=" + x.id; t.target = "_blank"; t.rel = "noopener"; t.style.textDecoration = "underline"; }
+          td.appendChild(t); tr.appendChild(td); tr.appendChild(cell("td", "col-state", isPublic ? "Out now" : out ? "Scheduled date passed" : "Coming")); body.appendChild(tr);
+        });
       }
-
-      tabShorts.addEventListener("click", function () {
-        mode = "shorts"; showAll = false;
-        tabShorts.classList.add("active"); tabShorts.setAttribute("aria-selected", "true");
-        tabYt.classList.remove("active"); tabYt.setAttribute("aria-selected", "false");
-        rebuildFilterOptions(); render();
-      });
-
-      tabYt.addEventListener("click", function () {
-        mode = "yt"; showAll = false;
-        tabYt.classList.add("active"); tabYt.setAttribute("aria-selected", "true");
-        tabShorts.classList.remove("active"); tabShorts.setAttribute("aria-selected", "false");
-        rebuildFilterOptions(); render();
-      });
-
-      Promise.all([
-        fetch("./data/syllabus_180_days.json").then(function (r) { return r.json(); }),
-        fetch("./data/youtube_daily_180.json").then(function (r) { return r.json(); })
-      ]).then(function (res) {
-        shortsData = res[0];
-        ytData = res[1];
-        rebuildFilterOptions();
-        render();
-      }).catch(function () {
-        bodyEl.innerHTML = '<tr><td colspan="5" style="color: var(--text-3);">Unable to load schedule data</td></tr>';
-      });
-
-      searchEl.addEventListener("input", render);
-      filterEl.addEventListener("change", render);
-      moreBtn.addEventListener("click", function () { showAll = true; render(); });
+      function tab(m) { mode = m; ["films", "shorts"].forEach(function (k) { var on = k === m; $("tab-" + k).classList.toggle("active", on); $("tab-" + k).setAttribute("aria-selected", String(on)); }); render(); }
+      $("tab-films").addEventListener("click", function () { tab("films"); });
+      $("tab-shorts").addEventListener("click", function () { tab("shorts"); });
+      $("search-input").addEventListener("input", render);
+      Promise.all(["films", "shorts"].map(function (k) { return fetch("./data/" + k + ".json").then(function (r) { return r.json(); }).then(function (d) { data[k] = d; }); }))
+        .then(render).catch(function () { $("register-body").innerHTML = '<tr><td colspan="3">The list could not load. Refresh the page, or see the channel on YouTube.</td></tr>'; });
     })();
   </script>
 </body>

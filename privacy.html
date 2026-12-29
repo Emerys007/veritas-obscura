@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy: Veritas Obscura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #141311;
+      --surface: #1b1916;
+      --surface-raised: #24211d;
+      --paper: #efe9de;
+      --paper-ink: #141311;
+      --text: #efe9de;
+      --text-2: #b0a89b;
+      --hairline: rgba(239, 233, 222, 0.08);
+      --hairline-strong: rgba(239, 233, 222, 0.16);
+      --accent: #c82d4f;
+      --font-display: "Newsreader", Georgia, serif;
+      --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 48px 24px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 500;
+      color: var(--text); text-decoration: none; margin-bottom: 40px;
+    }
+    .brand-logo-img { width: 40px; height: 40px; display: block; flex-shrink: 0; }
+    .card {
+      background-color: var(--surface); border: 1px solid var(--hairline);
+      border-left: 2px solid var(--accent); border-radius: 14px; padding: 36px;
+    }
+    .meta { font-family: var(--font-mono); font-size: 12px; color: var(--text-2); margin-bottom: 12px; }
+    h1 { font-family: var(--font-display); font-size: 32px; line-height: 1.15; font-weight: 400; margin-bottom: 12px; }
+    p { font-size: 15px; line-height: 1.6; color: var(--text-2); margin-bottom: 24px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 8px;
+      background-color: var(--paper); color: var(--paper-ink); font-size: 14px; font-weight: 500; text-decoration: none;
+    }
+    .btn-secondary {
+      display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 8px;
+      background-color: var(--surface-raised); border: 1px solid var(--hairline-strong); color: var(--text);
+      font-size: 14px; font-weight: 500; text-decoration: none;
+    }
+  </style>
+  <style>
+    .wrap.long { display: block; max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+    .long h1 { margin: 40px 0 16px; } .long h2 { font-size: 20px; font-weight: 500; margin: 32px 0 8px; }
+    .long p, .long li { font-size: 16px; line-height: 1.6; margin-bottom: 12px; } .long ul { padding-left: 20px; } .long main a { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap long">
+    <a href="./" class="brand"><img src="./assets/veritas_logo_light.png" alt="" class="brand-logo-img" width="40" height="40"><span>Veritas Obscura</span></a>
+    <main>
+      <h1>How we use your data</h1>
+      <p>Veritas Obscura runs this site and the channels linked from it. This page covers the site. Last changed December 29, 2026.</p>
+      <h2>If you ask for the free PDF</h2>
+      <p>We store your email address, the date and the page you asked from. We use it to send you a corrected copy if we fix a mistake in the PDF. If you tick the box, we also write when Vol. 2 opens.</p>
+      <h2>If you ask to hear about Vol. 2</h2>
+      <p>We store the same details and use them for that notice only.</p>
+      <h2>If you buy the casebook</h2>
+      <p>Stripe takes the payment and handles your card details. We never see your card number. We can see your email address, your order and any billing details you give Stripe, and keep them to administer the order and maintain our accounting records. The checkout and your card statement can show our account name, TradePass Exam Prep.</p>
+      <h2>Who handles the data for us</h2>
+      <ul>
+        <li>HubSpot stores the email addresses. When you send a form, HubSpot also receives your network address.</li>
+        <li>Stripe handles payments.</li>
+        <li>Vercel checks a paid order and serves the paid files.</li>
+        <li>GitHub hosts this site, and Google serves its typefaces. Both receive your network address when the page loads.</li>
+      </ul>
+      <p>These companies may process data in the United States and other countries. We do not sell data, show ads on this site or run visitor tracking here.</p>
+      <h2>Your choices</h2>
+      <p>You can ask what we hold about you, have it corrected, or have it deleted. To stop emails, use the unsubscribe link in the message or contact us. We keep an address until you ask us to remove it or until the reason you gave it for has ended.</p>
+      <p>To reach us, send a message to <a href="https://www.instagram.com/veritaobscura/" rel="noopener">@veritaobscura on Instagram</a> or to <a href="https://www.facebook.com/profile.php?id=61597983419563" rel="noopener">Veritas Obscura on Facebook</a>. You can also complain to the privacy authority where you live.</p>
+    </main>
+  </div>
+</body>
+</html>

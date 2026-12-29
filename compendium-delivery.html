@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Compendium Vol. 1 delivery | Veritas Obscura</title>
+  <title>Your Compendium Vol. 1 download: Veritas Obscura</title>
   <link rel="icon" type="image/png" href="./assets/veritas_seal.png">
   <meta name="robots" content="noindex, nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -116,14 +116,14 @@
     <main class="card">
       <div class="status-line">
         <span class="dot" id="status-dot" aria-hidden="true"></span>
-        <span id="status-text">Checking order session</span>
+        <span id="status-text">Checking your order</span>
       </div>
-      <h1>Compendium Vol. 1 delivery</h1>
-      <p id="message">Paid editions are verified directly against Stripe and served from private storage via 1-hour signed download links.</p>
+      <h1>Your Compendium Vol. 1</h1>
+      <p id="message">We are confirming your payment with Stripe. Your download links will appear here.</p>
       <div class="dl-list" id="dl-list" hidden></div>
       <div class="actions">
-        <a href="./" class="btn-secondary">Return to archive</a>
-        <a href="./#schedule" class="btn-secondary">Browse broadcast schedule</a>
+        <a href="./" class="btn-secondary">Back to the site</a>
+        <a href="./#schedule" class="btn-secondary">See the films</a>
       </div>
       <div class="note" id="ref-line">Receipt sent by Stripe</div>
     </main>
@@ -148,8 +148,8 @@
       if (sid) { refLine.textContent = "Reference: " + sid; }
       if (!sid) {
         dot.className = "dot err";
-        statusText.textContent = "Checkout reference required";
-        msg.textContent = "No Stripe checkout session was found in this link. Return using the redirect URL from your order confirmation.";
+        statusText.textContent = "No order found";
+        msg.textContent = "This page opens from the Stripe checkout. Go back to that tab, or use the link you were sent to after paying.";
         return;
       }
 
@@ -159,7 +159,7 @@
           if (res.status === 200 && res.body && res.body.ok && Array.isArray(res.body.downloads)) {
             dot.className = "dot ok";
             statusText.textContent = "Order verified";
-            msg.textContent = "Payment confirmed. Your private download links stay active for 60 minutes. Save permanent copies of both PDFs to your device.";
+            msg.textContent = "Thank you. Save both PDFs now: these links work for one hour. If they expire, reload this page for new ones.";
             dlList.innerHTML = "";
             res.body.downloads.forEach(function (item) {
               var row = document.createElement("div");
